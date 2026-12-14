@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMS Shield | Spam Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">✦</span><span>sms<span class="brand-light">shield</span></span></div>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#"><span>▦</span> Overview</a>
+      <a class="nav-item" href="#detector"><span>⌕</span> Message scanner</a>
+      <a class="nav-item" href="#history"><span>◷</span> Scan history</a>
+      <div class="sidebar-bottom">
+        <div class="mini-shield">✓</div>
+        <strong>Your messages, protected.</strong>
+        <p>Machine learning helps identify suspicious SMS messages.</p>
+        <span class="version">MLT PROJECT · VERSION 1.0</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">MACHINE LEARNING TOOL</div><h1>SMS Spam Detection</h1></div>
+        <div class="status"><span class="pulse"></span> Model is active</div>
+      </header>
+
+      <section class="welcome">
+        <div><div class="eyebrow light">MESSAGE SECURITY</div><h2>Know what’s hiding<br>in your inbox.</h2>
+          <p>Check a text message with a machine-learning model trained to distinguish spam from genuine messages.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="shield">✓</div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">·</span></div>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat-card"><div class="stat-top"><span>TRAINING MESSAGES</span><span class="stat-icon">▤</span></div><strong>{{ "{:,}".format(metrics.total) }}</strong><small>UCI SMS Spam Collection</small></div>
+        <div class="stat-card"><div class="stat-top"><span>MODEL ACCURACY</span><span class="stat-icon">◎</span></div><strong>{{ metrics.accuracy }}<em>%</em></strong><small>Held-out test set</small></div>
+        <div class="stat-card"><div class="stat-top"><span>SPAM PRECISION</span><span class="stat-icon">◈</span></div><strong>{{ metrics.precision }}<em>%</em></strong><small>Spam class · test set</small></div>
+        <div class="stat-card"><div class="stat-top"><span>MODEL TYPE</span><span class="stat-icon">⌘</span></div><strong class="model-name">Naive Bayes</strong><small>TF-IDF text features</small></div>
+      </section>
+
+      <section class="content-grid" id="detector">
+        <div class="panel scanner-panel">
+          <div class="panel-heading"><div><div class="eyebrow">LIVE CLASSIFICATION</div><h3>Scan a message</h3></div><span class="tiny-tag">AI POWERED</span></div>
+          <label for="message">PASTE YOUR SMS MESSAGE</label>
+          <textarea id="message" maxlength="2000" placeholder="Example: Congratulations! You have won a free prize. Call now to claim..."></textarea>
+          <div class="input-foot"><span id="charCount">0 / 2,000 characters</span><button class="clear-btn" id="clearBtn">Clear text</button></div>
+          <div class="sample-row"><span>TRY AN EXAMPLE</span><button class="sample" data-message="Hey, are we still meeting for lunch today?">Genuine SMS</button><button class="sample" data-message="URGENT! You have won a FREE prize. Call now to claim your reward!">Spam SMS</button></div>
+          <button class="scan-btn" id="scanBtn"><span>Scan message</span><span>→</span></button>
+          <div class="error" id="errorBox"></div>
+        </div>
+
+        <div class="panel result-panel">
+          <div class="panel-heading"><div><div class="eyebrow">ANALYSIS RESULT</div><h3>Detection result</h3></div><span class="result-dot"></span></div>
+          <div class="empty-result" id="emptyResult"><div class="empty-icon">⌕</div><strong>Waiting for a message</strong><p>Your classification result will appear here after scanning.</p></div>
+          <div class="result-content hidden" id="resultContent">
+            <div class="result-badge" id="resultBadge"><span id="resultSymbol">✓</span><span id="resultLabel">NOT SPAM</span></div>
+            <p class="result-explain" id="resultExplain"></p>
+            <div class="probability-head"><span>Spam probability</span><strong id="spamPercent">0%</strong></div>
+            <div class="bar"><div id="spamBar"></div></div>
+            <div class="probability-head safe-head"><span>Genuine message probability</span><strong id="safePercent">0%</strong></div>
+            <div class="bar safe-bar"><div id="safeBar"></div></div>
+            <div class="note">Probability is the model's estimate, not a guarantee. Always verify suspicious links and requests independently.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel history-panel" id="history">
+        <div class="panel-heading"><div><div class="eyebrow">RECENT ACTIVITY</div><h3>Scan history</h3></div><button class="clear-btn" id="clearHistory">Clear history</button></div>
+        <div id="historyList" class="history-list"><div class="history-empty">No messages scanned yet. Your recent checks will appear here.</div></div>
+      </section>
+
+      <footer><span>SMS SHIELD · MLT MINI PROJECT</span><span>Built with Python · Flask · Scikit-learn</span></footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
